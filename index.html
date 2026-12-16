@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlayMate — Trouve ton partenaire de sport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barre supérieure -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-logo">PM</span>
+        <span class="brand-name">PlayMate</span>
+      </div>
+      <div id="user-pill" class="user-pill hidden"></div>
+    </header>
+
+    <!-- Indicateur d'étape -->
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill" style="width: 25%"></div>
+    </div>
+
+    <!-- ÉTAPE 1 : Onboarding après scan du QR Code -->
+    <main id="step-onboarding" class="screen active">
+      <div class="qr-badge">
+        <span class="dot"></span> Accès rapide QR Code
+      </div>
+
+      <h1>Configure ton profil sportif</h1>
+      <p class="subtitle">
+        Choisis tes sports, ton niveau et ta ville pour découvrir les pratiquants compatibles autour de toi.
+      </p>
+
+      <!-- 1. Sports -->
+      <section class="form-section">
+        <label class="section-label">1. Choisis ton ou tes sports</label>
+        <div id="sports-chips" class="chips-wrap"></div>
+      </section>
+
+      <!-- 2. Niveaux par sport sélectionné -->
+      <section id="levels-section" class="form-section hidden">
+        <label class="section-label">2. Indique ton niveau</label>
+        <div id="levels-container" class="levels-stack"></div>
+      </section>
+
+      <!-- 3. Ville -->
+      <section class="form-section">
+        <label class="section-label" for="city-select">3. Ta ville</label>
+        <div class="select-wrapper">
+          <select id="city-select" class="input-field">
+            <option value="Lille" selected>Lille</option>
+            <option value="Paris">Paris</option>
+            <option value="Marseille">Marseille</option>
+            <option value="Lyon">Lyon</option>
+            <option value="Bordeaux">Bordeaux</option>
+            <option value="Nantes">Nantes</option>
+          </select>
+        </div>
+        <p id="city-hint" class="hint-text hidden">
+          Pour cette démonstration, les profils affichés sont basés sur la communauté de <strong>Lille</strong>.
+        </p>
+      </section>
+
+      <button id="btn-to-matches" class="btn-primary" disabled>
+        Sélectionne au moins un sport
+      </button>
+    </main>
+
+    <!-- ÉTAPE 2 : Profils compatibles -->
+    <main id="step-matches" class="screen">
+      <div class="screen-nav">
+        <button id="btn-back-onboarding" class="btn-ghost">← Modifier mes choix</button>
+        <span class="city-tag">📍 Lille</span>
+      </div>
+
+      <h1>Tes partenaires du moment</h1>
+      <p class="subtitle">
+        Sélectionne un pratiquant pour le contacter et organiser une séance.
+      </p>
+
+      <!-- Encart Coach IA -->
+      <div class="ai-banner">
+        <div class="ai-icon">✦</div>
+        <p id="ai-coach-text"></p>
+      </div>
+
+      <!-- Filtres rapides -->
+      <div id="match-filters" class="chips-wrap mb-14"></div>
+
+      <!-- Liste des profils -->
+      <div id="matches-list" class="cards-stack"></div>
+    </main>
+
+    <!-- ÉTAPE 3 : Connexion / Inscription requise -->
+    <main id="step-auth" class="screen">
+      <div class="screen-nav">
+        <button id="btn-back-matches" class="btn-ghost">← Retour aux profils</button>
+      </div>
+
+      <div id="auth-target-banner" class="target-banner"></div>
+
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-tab="register">Inscription</button>
+          <button type="button" class="auth-tab" data-tab="login">Connexion</button>
+        </div>
+
+        <form id="auth-form">
+          <div id="field-username" class="field-group">
+            <label for="input-username">Prénom</label>
+            <input
+              id="input-username"
+              type="text"
+              class="input-field"
+              value="Jean"
+              placeholder="Ton prénom"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="input-email">Adresse e-mail</label>
+            <input
+              id="input-email"
+              type="email"
+              class="input-field"
+              value="jean.lille@playmate.fr"
+              placeholder="exemple@email.fr"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="input-password">Mot de passe</label>
+            <input
+              id="input-password"
+              type="password"
+              class="input-field"
+              value="••••••••"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+
+          <button type="submit" id="btn-auth-submit" class="btn-primary">
+            Créer mon compte et continuer
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <!-- ÉTAPE 4 : Confirmation de compte + Téléchargement de l'application -->
+    <main id="step-download" class="screen">
+      <div class="screen-nav">
+        <button id="btn-back-from-download" class="btn-ghost">← Retour aux profils</button>
+      </div>
+
+      <!-- Confirmation explicite que le compte est créé -->
+      <div class="account-created-card">
+        <div class="success-icon">✓</div>
+        <div class="success-content">
+          <h2 id="account-status-title">Ton compte a bien été créé !</h2>
+          <p id="account-status-text"></p>
+        </div>
+      </div>
+
+      <!-- Carte d'invitation au téléchargement mobile -->
+      <div class="download-card">
+        <div class="partner-preview">
+          <div id="download-partner-avatar" class="avatar"></div>
+          <div class="partner-preview-info">
+            <strong id="download-partner-name"></strong>
+            <span id="download-partner-meta"></span>
+          </div>
+          <span id="download-partner-score" class="score-badge"></span>
+        </div>
+
+        <h3>Poursuis sur l’application PlayMate</h3>
+        <p class="download-desc">
+          L’envoi de messages et la réservation de séances se font directement depuis l’application mobile. Télécharge-la gratuitement et connecte-toi avec ton compte pour écrire à <strong id="download-partner-inline"></strong> !
+        </p>
+
+        <div class="store-buttons">
+          <button type="button" id="btn-app-store" class="store-btn">
+            <svg class="store-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+            </svg>
+            <span class="store-text">
+              <small>Télécharger dans</small>
+              <strong>l’App Store</strong>
+            </span>
+          </button>
+
+          <button type="button" id="btn-google-play" class="store-btn">
+            <svg class="store-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.61-1.432V3.246c0-.558.228-1.064.61-1.432zm11.243 11.246l2.682 2.682-11.98 6.83 9.298-9.512zm3.892-2.218l2.248 1.282c.674.384.674 1.368 0 1.752l-2.248 1.282-2.936-2.158 2.936-2.158zM5.555 1.428l11.98 6.83-2.682 2.682-9.298-9.512z"/>
+            </svg>
+            <span class="store-text">
+              <small>DISPONIBLE SUR</small>
+              <strong>Google Play</strong>
+            </span>
+          </button>
+        </div>
+
+        <div id="store-feedback" class="store-feedback hidden"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
